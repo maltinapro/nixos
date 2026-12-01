@@ -25,6 +25,7 @@
     marksman
     docker-compose
     kubernetes-helm
+    inkscape
   ];
 
   # Docker and Virtualization
