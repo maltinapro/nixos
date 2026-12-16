@@ -30,5 +30,5 @@
 
   # Docker and Virtualization
   virtualisation.docker.enable = true;
-  users.extraGroups.docker.members = [ "user" ];
+  users.users.maltina.extraGroups = [ "docker" ];
 }
