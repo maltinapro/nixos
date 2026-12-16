@@ -1,5 +1,5 @@
 {
-  description = "NixOS Configurations for ThinkPad T490 with multiple profiles";
+  description = "NixOS configuration for ThinkPad T490";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -23,9 +23,8 @@
   let
     system = "x86_64-linux";
     
-    # Helper function to create a complete T490 profile
-    # It now correctly takes 3 arguments: name, nixosModules, and hmModules
-    createT490Config = name: nixosModules: hmModules:
+    # Helper function to create the T490 configuration
+    createT490Config = nixosModules: hmModules:
       nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = {
@@ -126,6 +125,7 @@
       environment.systemPackages = with pkgs; [
         ripgrep
         fd
+        jq
         lazygit 
         signal-desktop
         fluffychat
@@ -140,24 +140,12 @@
   in {
     nixosConfigurations = {
 
-      # 1. Development Profile
-      # Note: vscode and nvchad are now both inside the third argument (the HM module list)
-      "thinkpad-development" = createT490Config "Development" 
+      thinkpad = createT490Config
         [ ./hosts/thinkpad-t490/development.nix ]
         [ 
           ./home/modules/vscode.nix 
           ./home/modules/nvchad.nix 
         ];
-
-      # 2. Test Profile
-      "thinkpad-test" = createT490Config "Test" 
-        [ ./hosts/thinkpad-t490/test.nix ]
-        [ ];
-
-      # 3. Media Profile
-      "thinkpad-media" = createT490Config "Media" 
-        [ ./hosts/thinkpad-t490/media.nix ]
-        [ ];
     };
   };
 }
