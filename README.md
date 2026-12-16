@@ -20,6 +20,10 @@ nixos-rebuild switch --flake /etc/nixos#thinkpad
 nix flake update
 ```
 
+Docker is enabled for the `maltina` user on the ThinkPad. After applying the
+configuration, log out and back in to activate the `docker` group membership.
+Members of this group have root-equivalent access to the host.
+
 ## GitHub Copilot in Neovim (NvChad)
 
 After rebuilding, open Neovim and authenticate once with:
